@@ -1,0 +1,554 @@
+/*!
+ * Better Solarized Dark for The Lounge. MIT.
+ * https://github.com/free-kittens/thelounge-theme-better-solarized-dark
+ * Colours from the VS Code theme Better Solarized Dark by ginfuru.
+ */
+
+:root {
+	/* Surfaces, named after the part of VS Code they come from */
+	--bs-editor: #002b36;
+	--bs-sidebar: #00212b;
+	--bs-input: #003847;
+	--bs-hover: #004454;
+	--bs-selection: #005a6f;
+	--bs-line: #073642;
+	--bs-badge: #047aa6;
+	--bs-border: #2aa1984a;
+	--bs-focus: #2aa19899;
+	--bs-cursor: #d30102;
+
+	--bs-text: #93a1a1;
+	--bs-bright: #d6dbdb;
+
+	/* Comment grey, lightened until small text is readable (4.5:1) */
+	--bs-muted: #819090;
+
+	/* Solarized accents, the dim ones lightened for the same reason.
+	   The light set tells more nicknames apart. */
+	--bs-yellow: #b58900;
+	--bs-yellow-light: #ceaf4f;
+	--bs-orange: #d77447;
+	--bs-orange-light: #e5a481;
+	--bs-red: #e56760;
+	--bs-red-light: #ee9c90;
+	--bs-magenta: #de669a;
+	--bs-magenta-light: #e99cb5;
+	--bs-violet: #8689ca;
+	--bs-violet-light: #afaed2;
+	--bs-blue: #3c96d4;
+	--bs-blue-light: #82b9d9;
+	--bs-cyan: #2aa198;
+	--bs-cyan-light: #74bfb2;
+	--bs-green: #859900;
+	--bs-green-light: #aeb94d;
+
+	/* The Lounge's own variables */
+	--body-color: var(--bs-text);
+	--body-color-muted: var(--bs-muted);
+	--body-bg-color: var(--bs-sidebar);
+	--window-bg-color: var(--bs-editor);
+	--window-heading-color: var(--bs-bright);
+	--button-color: var(--bs-cyan);
+	--button-text-color-hover: var(--bs-sidebar);
+	--overlay-bg-color: rgb(0 20 26 / 75%);
+	--link-color: var(--bs-blue);
+	--date-marker-color: var(--bs-cyan);
+	--unread-marker-color: var(--bs-red);
+	--highlight-bg-color: #173a30;
+	--highlight-border-color: #b58900;
+	--upload-progressbar-color: var(--bs-cyan);
+}
+
+html {
+	color-scheme: dark;
+	scrollbar-color: var(--bs-selection) transparent;
+}
+
+input,
+textarea {
+	caret-color: var(--bs-cursor);
+}
+
+::selection {
+	background: var(--bs-selection);
+	color: var(--bs-bright);
+}
+
+::placeholder,
+form.message-search input::placeholder,
+.jump-to-input .input::placeholder {
+	color: var(--bs-muted);
+}
+
+::-webkit-scrollbar-thumb:vertical,
+::-webkit-scrollbar-thumb:vertical:active {
+	background: var(--bs-selection);
+}
+
+.window .logo,
+#loading .logo {
+	display: none;
+}
+
+.window .logo-inverted,
+#loading .logo-inverted {
+	display: inline-block;
+}
+
+/* --- Sidebar --- */
+
+#sidebar {
+	color: var(--bs-text);
+}
+
+.channel-list-item:hover,
+#footer button:hover {
+	background-color: var(--bs-hover);
+	color: var(--bs-bright);
+}
+
+.channel-list-item.active,
+#footer button.active {
+	background-color: var(--bs-selection);
+	color: var(--bs-bright);
+}
+
+.channel-list-item[data-type="lobby"] {
+	color: var(--bs-cyan-light);
+}
+
+.channel-list-item[data-type="lobby"]:hover,
+.channel-list-item[data-type="lobby"].active {
+	color: var(--bs-bright);
+}
+
+.channel-list-item.not-secure {
+	color: var(--bs-yellow);
+}
+
+.channel-list-item.not-connected,
+.channel-list-item.parted-channel {
+	color: var(--bs-red);
+}
+
+.channel-list-item.not-secure:hover,
+.channel-list-item.not-secure.active,
+.channel-list-item.not-connected:hover,
+.channel-list-item.not-connected.active,
+.channel-list-item.parted-channel:hover,
+.channel-list-item.parted-channel.active {
+	color: var(--bs-bright);
+}
+
+.channel-list-item .badge {
+	background: var(--bs-input);
+	color: var(--bs-text);
+}
+
+.channel-list-item .badge.highlight {
+	background: var(--bs-badge);
+	color: #fff;
+}
+
+#footer button {
+	color: var(--bs-text);
+}
+
+.jump-to-input .input {
+	background-color: var(--bs-input);
+	color: var(--bs-bright);
+}
+
+.jump-to-input::before {
+	color: var(--bs-muted);
+}
+
+.ui-sortable-dragging-touch-cue:not(.ui-sortable-dragging)::after,
+.ui-sortable-ghost::after {
+	border-color: var(--bs-cyan);
+}
+
+/* --- Header and icons --- */
+
+#chat .header,
+#chat .content,
+#chat .userlist,
+#form {
+	border-color: var(--bs-input);
+}
+
+.header .title {
+	color: var(--bs-bright);
+}
+
+#chat .count::before,
+#chat button.close,
+#chat button.mentions,
+#chat button.menu,
+#chat button.search,
+#chat form.message-search button,
+#form #submit,
+#form #upload,
+#viewport .lt,
+#viewport .rt,
+.password-container .reveal-password span,
+.topic-container .save-topic span {
+	color: var(--bs-text);
+}
+
+#viewport .lt::after {
+	background-color: var(--bs-red);
+}
+
+/* --- Messages --- */
+
+#chat .self .content {
+	color: var(--bs-bright);
+}
+
+#chat .chat-view[data-type="channel"] .msg.highlight .time {
+	color: var(--bs-text);
+}
+
+#chat .msg[data-type="action"] .content,
+#chat .msg[data-type="action"] .from,
+#chat .msg[data-type="action"] .user {
+	color: var(--bs-orange);
+}
+
+#chat .msg[data-type="notice"] .content,
+#chat .msg[data-type="notice"] .time,
+#chat .msg[data-type="notice"] .user,
+#chat .msg[data-type="wallops"] .content,
+#chat .msg[data-type="wallops"] .time,
+#chat .msg[data-type="wallops"] .user {
+	color: var(--bs-blue);
+}
+
+#chat .msg[data-type="error"],
+#chat .msg[data-type="error"] .from,
+#chat .msg.channel_list_truncated .text {
+	color: var(--bs-red);
+}
+
+#chat .msg.channel_list_loading .text {
+	color: var(--bs-muted);
+}
+
+#chat .msg[data-type="chghost"] .from::before,
+#chat .msg[data-type="invite"] .from::before,
+#chat .msg[data-type="join"] .from::before,
+#chat .msg[data-type="login"] .from::before,
+#chat .msg[data-type="mode"] .from::before,
+#chat .msg[data-type="mode_channel"] .from::before,
+#chat .msg[data-type="mode_user"] .from::before,
+#chat .msg[data-type="nick"] .from::before,
+#chat .msg[data-type="topic"] .from::before,
+#chat .msg[data-type="whois"] .from::before,
+#chat .msg.self[data-type="raw"] .from::before {
+	color: var(--bs-green);
+}
+
+#chat .msg[data-type="kick"] .from::before,
+#chat .msg[data-type="logout"] .from::before,
+#chat .msg[data-type="part"] .from::before,
+#chat .msg[data-type="quit"] .from::before {
+	color: var(--bs-red);
+}
+
+#chat .msg[data-type="away"] .from::before,
+#chat .msg[data-type="back"] .from::before {
+	color: var(--bs-muted);
+}
+
+#chat .msg-statusmsg {
+	background-color: var(--bs-yellow);
+	color: var(--bs-sidebar);
+}
+
+#chat .toggle-content {
+	background: var(--bs-line);
+	box-shadow: none;
+}
+
+#chat .toggle-text .body,
+#chat .toggle-type-error {
+	color: var(--bs-text);
+}
+
+#chat table.ban-list td,
+#chat table.ban-list th,
+#chat table.channel-list td,
+#chat table.channel-list th,
+#chat table.ignore-list td,
+#chat table.ignore-list th,
+#chat table.invite-list td,
+#chat table.invite-list th {
+	border-bottom-color: var(--bs-input);
+}
+
+#chat .msg[data-type="monospace_block"] .text,
+.irc-monospace,
+code,
+pre {
+	background: var(--bs-line);
+	color: var(--bs-text);
+}
+
+.irc-monospace,
+code {
+	color: var(--bs-cyan-light);
+}
+
+kbd {
+	background: var(--bs-input);
+	border-color: var(--bs-selection);
+	box-shadow: none;
+	color: var(--bs-bright);
+	text-shadow: none;
+}
+
+/* --- User list --- */
+
+#chat .userlist .count {
+	background: var(--bs-sidebar);
+}
+
+#chat .userlist .user.active {
+	background-color: var(--bs-selection);
+}
+
+.user {
+	color: var(--bs-text);
+}
+
+.user.color-1,
+.user.color-17 { color: var(--bs-blue); }
+.user.color-2,
+.user.color-18 { color: var(--bs-yellow); }
+.user.color-3,
+.user.color-19 { color: var(--bs-magenta); }
+.user.color-4,
+.user.color-20 { color: var(--bs-cyan); }
+.user.color-5,
+.user.color-21 { color: var(--bs-orange); }
+.user.color-6,
+.user.color-22 { color: var(--bs-green); }
+.user.color-7,
+.user.color-23 { color: var(--bs-violet); }
+.user.color-8,
+.user.color-24 { color: var(--bs-red); }
+.user.color-9,
+.user.color-25 { color: var(--bs-blue-light); }
+.user.color-10,
+.user.color-26 { color: var(--bs-yellow-light); }
+.user.color-11,
+.user.color-27 { color: var(--bs-magenta-light); }
+.user.color-12,
+.user.color-28 { color: var(--bs-cyan-light); }
+.user.color-13,
+.user.color-29 { color: var(--bs-orange-light); }
+.user.color-14,
+.user.color-30 { color: var(--bs-green-light); }
+.user.color-15,
+.user.color-31 { color: var(--bs-violet-light); }
+.user.color-16,
+.user.color-32 { color: var(--bs-red-light); }
+/* --- Forms --- */
+
+#form {
+	background: var(--bs-sidebar);
+}
+
+#form #input {
+	color: var(--bs-bright);
+}
+
+#form #nick {
+	background: var(--bs-input);
+	color: var(--bs-text);
+}
+
+.header .topic-input,
+.input,
+form.message-search input {
+	background-color: var(--bs-input);
+	border-color: var(--bs-input);
+	color: var(--bs-bright);
+}
+
+.input:disabled {
+	background-color: var(--bs-line);
+	color: var(--bs-muted);
+}
+
+.input:not(:disabled):focus,
+.input:not(:disabled):hover {
+	border-color: var(--bs-focus);
+}
+
+.btn:active,
+.btn:focus,
+.input:focus {
+	box-shadow: 0 0 0 2px var(--bs-focus);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+	accent-color: var(--bs-cyan);
+}
+
+#settings .error,
+#settings #change-password .error,
+#sign-in .error,
+.password-container .reveal-password-visible span::before {
+	color: var(--bs-red);
+}
+
+#settings #change-password .success {
+	color: var(--bs-green);
+}
+
+/* --- Menus, popups and panels --- */
+
+#context-menu,
+.mentions-popup,
+.textcomplete-menu {
+	background-color: var(--bs-sidebar);
+	border-color: var(--bs-border);
+	box-shadow: 0 3px 12px rgb(0 0 0 / 40%);
+}
+
+.context-menu-item,
+.textcomplete-item,
+.textcomplete-item a {
+	color: var(--bs-text);
+}
+
+.context-menu-divider {
+	background-color: var(--bs-border);
+}
+
+.context-menu-item.active,
+.textcomplete-item:focus,
+.textcomplete-item:hover,
+.textcomplete-menu .active,
+.textcomplete-item:hover a,
+.textcomplete-menu .active a {
+	background-color: var(--bs-selection);
+	color: var(--bs-bright);
+}
+
+#confirm-dialog {
+	background: var(--bs-editor);
+	border: 1px solid var(--bs-border);
+	color: var(--bs-bright);
+}
+
+#connect .connect-sasl-external,
+#settings .settings-sync-panel,
+#version-checker[class] {
+	background-color: var(--bs-line);
+	color: var(--bs-text);
+}
+
+#version-checker.up-to-date::before {
+	color: var(--bs-green);
+}
+
+#version-checker.new-packages::before,
+#version-checker.new-version::before {
+	color: var(--bs-yellow);
+}
+
+#version-checker.error::before {
+	color: var(--bs-red);
+}
+
+#settings .settings-sync-panel .btn {
+	border-color: var(--bs-blue);
+	color: var(--bs-blue);
+}
+
+#settings .settings-sync-panel .btn:focus,
+#settings .settings-sync-panel .btn:hover {
+	background-color: var(--bs-blue);
+	color: var(--bs-sidebar);
+}
+
+#user-visible-error {
+	background: #a8201e;
+}
+
+.tooltipped::after {
+	background: #00141a;
+	color: var(--bs-bright);
+}
+
+.tooltipped-s::before,
+.tooltipped-se::before,
+.tooltipped-sw::before { border-bottom-color: #00141a; }
+.tooltipped-n::before,
+.tooltipped-ne::before,
+.tooltipped-nw::before { border-top-color: #00141a; }
+.tooltipped-w::before { border-left-color: #00141a; }
+.tooltipped-e::before { border-right-color: #00141a; }
+
+/* --- mIRC colours 0-15 --- */
+
+.irc-fg0 { color: #fdf6e3; }
+.irc-bg0 { background: #fdf6e3; }
+.irc-fg1 { color: #00212b; }
+.irc-bg1 { background: #00212b; }
+.irc-fg2 { color: var(--bs-blue); }
+.irc-bg2 { background: #268bd2; }
+.irc-fg3 { color: var(--bs-green); }
+.irc-bg3 { background: #859900; }
+.irc-fg4 { color: var(--bs-red); }
+.irc-bg4 { background: #dc322f; }
+.irc-fg5 { color: #a2502c; }
+.irc-bg5 { background: #a2502c; }
+.irc-fg6 { color: var(--bs-violet); }
+.irc-bg6 { background: #6c71c4; }
+.irc-fg7 { color: var(--bs-orange); }
+.irc-bg7 { background: #cb4b16; }
+.irc-fg8 { color: var(--bs-yellow); }
+.irc-bg8 { background: #b58900; }
+.irc-fg9 { color: var(--bs-green-light); }
+.irc-bg9 { background: #aeb94d; }
+.irc-fg10 { color: var(--bs-cyan); }
+.irc-bg10 { background: #2aa198; }
+.irc-fg11 { color: var(--bs-cyan-light); }
+.irc-bg11 { background: #74bfb2; }
+.irc-fg12 { color: var(--bs-blue-light); }
+.irc-bg12 { background: #82b9d9; }
+.irc-fg13 { color: var(--bs-magenta); }
+.irc-bg13 { background: #d33682; }
+.irc-fg14 { color: var(--bs-muted); }
+.irc-bg14 { background: #586e75; }
+.irc-fg15 { color: var(--bs-text); }
+.irc-bg15 { background: #93a1a1; }
+
+/* Spoilers: same text and background colour, readable when selected */
+.irc-fg0.irc-bg0,
+.irc-fg1.irc-bg1,
+.irc-fg2.irc-bg2,
+.irc-fg3.irc-bg3,
+.irc-fg4.irc-bg4,
+.irc-fg5.irc-bg5,
+.irc-fg6.irc-bg6,
+.irc-fg7.irc-bg7,
+.irc-fg8.irc-bg8,
+.irc-fg9.irc-bg9,
+.irc-fg10.irc-bg10,
+.irc-fg11.irc-bg11,
+.irc-fg12.irc-bg12,
+.irc-fg13.irc-bg13,
+.irc-fg14.irc-bg14,
+.irc-fg15.irc-bg15 {
+	color: transparent;
+}
+/* Black text without a background would vanish. */
+.irc-fg1:not([class*="irc-bg"]) {
+	color: var(--bs-muted);
+}

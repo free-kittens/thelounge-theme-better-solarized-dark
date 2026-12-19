@@ -1,0 +1,32 @@
+{
+	"name": "thelounge-theme-better-solarized-dark",
+	"version": "1.0.0",
+	"description": "The VS Code theme Better Solarized Dark, for The Lounge",
+	"main": "package.json",
+	"files": [
+		"theme.css",
+		"LICENSE-better-solarized.txt"
+	],
+	"thelounge": {
+		"name": "Better Solarized Dark",
+		"type": "theme",
+		"css": "theme.css",
+		"themeColor": "#00212b",
+		"supports": ">=4.5.0"
+	},
+	"keywords": [
+		"thelounge",
+		"thelounge-theme",
+		"solarized",
+		"dark"
+	],
+	"license": "MIT",
+	"homepage": "https://github.com/free-kittens/thelounge-theme-better-solarized-dark#readme",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/free-kittens/thelounge-theme-better-solarized-dark.git"
+	},
+	"bugs": {
+		"url": "https://github.com/free-kittens/thelounge-theme-better-solarized-dark/issues"
+	}
+}
